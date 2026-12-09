@@ -1,6 +1,7 @@
 # JitPack build configuration: https://jitpack.io/#hurricache/hurricache-java-sdk
 # SDK зависит от hurricache-client: на JitPack он собирается из отдельного репозитория
-# и ставится в локальный m2 сборочного контейнера под jitpack-координатами.
+# и ставится в локальный m2 сборочного контейнера под jitpack-координатами
+# (single-module maven: groupId = com.github.hurricache, artifactId = имя репозитория).
 # Клиент пинится тегом для воспроизводимости; при релизе нового тега клиента поднимите CLIENT_TAG.
 # Тестам нужны живые серверы — на JitPack сборка без них.
 before_install:
@@ -9,12 +10,13 @@ before_install:
   - git clone --depth 1 --branch hurricache-java-client-26.48 https://github.com/hurricache/hurricache-java-client.git /tmp/hurricache-java-client
   - mvn -B -f /tmp/hurricache-java-client/pom.xml -DskipTests install
   - mvn -B install:install-file
-      -DgroupId=com.github.hurricache.hurricache-java-client
-      -DartifactId=hurricache-client
+      -DgroupId=com.github.hurricache
+      -DartifactId=hurricache-java-client
       -Dversion=hurricache-java-client-26.48
       -Dpackaging=jar
       -Dfile=/tmp/hurricache-java-client/target/hurricache-client-1.0-SNAPSHOT.jar
 install:
   - mvn -B -DskipTests install
-      -Dhurricache.client.groupId=com.github.hurricache.hurricache-java-client
+      -Dhurricache.client.groupId=com.github.hurricache
+      -Dhurricache.client.artifactId=hurricache-java-client
       -Dhurricache.client.version=hurricache-java-client-26.48

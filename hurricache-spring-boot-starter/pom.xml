@@ -17,7 +17,7 @@
     <dependencies>
         <dependency>
             <groupId>${hurricache.client.groupId}</groupId>
-            <artifactId>hurricache-client</artifactId>
+            <artifactId>${hurricache.client.artifactId}</artifactId>
             <version>${hurricache.client.version}</version>
         </dependency>
         <dependency>

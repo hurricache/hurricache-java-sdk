@@ -1,5 +1,7 @@
 # HurriCache Java SDK
 
+[![](https://jitpack.io/v/hurricache/hurricache-java-sdk.svg)](https://jitpack.io/#hurricache/hurricache-java-sdk)
+
 Spring integration and higher-level modules on top of the [HurriCache Java client](https://github.com/hurricache/hurricache-java-client).
 
 ## hurricache-spring-boot-starter
@@ -66,13 +68,13 @@ Both the client and this SDK are available via [JitPack](https://jitpack.io). Ad
 </repository>
 ```
 
-Client (single-module repo — artifact id from its pom):
+Client (single-module repo — artifact id is the repo name on JitPack):
 
 ```xml
 <dependency>
     <groupId>com.github.hurricache</groupId>
-    <artifactId>hurricache-client</artifactId>
-    <version>main-SNAPSHOT</version> <!-- or a git tag -->
+    <artifactId>hurricache-java-client</artifactId>
+    <version>hurricache-java-client-26.48</version> <!-- or main-SNAPSHOT for the main branch head -->
 </dependency>
 ```
 
@@ -82,12 +84,12 @@ SDK modules (multi-module repo — module artifact ids are preserved):
 <dependency>
     <groupId>com.github.hurricache.hurricache-java-sdk</groupId>
     <artifactId>hurricache-spring-boot-starter</artifactId>
-    <version>main-SNAPSHOT</version>
+    <version>hurricache-sdk-26.48</version>
 </dependency>
 <dependency>
     <groupId>com.github.hurricache.hurricache-java-sdk</groupId>
     <artifactId>quarkus-hurricache</artifactId>
-    <version>main-SNAPSHOT</version>
+    <version>hurricache-sdk-26.48</version>
 </dependency>
 ```
 
