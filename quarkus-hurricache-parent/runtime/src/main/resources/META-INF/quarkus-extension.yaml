@@ -1,0 +1,12 @@
+name: Quarkus HurriCache
+description: HurriCache in-memory state store client for Quarkus — smart cluster and standalone modes, health checks, Dev Services.
+metadata:
+  keywords:
+    - hurricache
+    - cache
+    - in-memory
+    - state-store
+    - coordination
+  categories:
+    - data
+  status: experimental

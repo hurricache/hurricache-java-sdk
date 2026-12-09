@@ -25,5 +25,6 @@
 
     <modules>
         <module>hurricache-spring-boot-starter</module>
+        <module>quarkus-hurricache-parent</module>
     </modules>
 </project>

@@ -54,3 +54,48 @@ JAVA_HOME=<jdk-24> mvn install
 ```
 
 Requires the HurriCache Java client (`com.hurricache:hurricache-client:1.0-SNAPSHOT`) in the local Maven repository or an accessible artifact repository.
+
+## quarkus-hurricache
+
+Quarkus extension (JVM mode) — same client modes as the Spring starter, plus Dev Services.
+
+```xml
+<dependency>
+    <groupId>com.hurricache</groupId>
+    <artifactId>quarkus-hurricache</artifactId>
+    <version>1.0-SNAPSHOT</version>
+</dependency>
+```
+
+### Configuration
+
+```properties
+# smart (cluster, default) or standalone
+quarkus.hurricache.mode=smart
+quarkus.hurricache.coordinators=10.0.0.11:50051,10.0.0.12:50051
+quarkus.hurricache.endpoint=127.0.0.1:50000   # standalone mode
+quarkus.hurricache.client-id=0
+quarkus.hurricache.timeout=1s
+quarkus.hurricache.compression-threshold=1024
+
+# optional TLS
+quarkus.hurricache.tls.enabled=true
+quarkus.hurricache.tls.ca-file=/path/to/ca.pem
+quarkus.hurricache.tls.cert-file=/path/to/client.pem   # mTLS, pair with key-file
+quarkus.hurricache.tls.key-file=/path/to/client.key
+quarkus.hurricache.tls.server-name=cache.internal
+```
+
+Injection:
+
+```java
+@Inject
+HurriCacheClientInterface hurriCache;
+```
+
+### Health and Dev Services
+
+- With `quarkus-smallrye-health` on the classpath a readiness check `HurriCache connection` is registered (smart mode reports topology discovery; standalone is up once constructed).
+- Without any endpoint/mode configuration, dev and test mode start a standalone HurriCache container automatically (Dev Services) and wire `quarkus.hurricache.endpoint` to it. Disable with `quarkus.devservices.enabled=false`.
+
+Native image (GraalVM) is not supported yet — the extension is JVM-only for now.
