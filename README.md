@@ -55,6 +55,44 @@ JAVA_HOME=<jdk-24> mvn install
 
 Requires the HurriCache Java client (`com.hurricache:hurricache-client:1.0-SNAPSHOT`) in the local Maven repository or an accessible artifact repository.
 
+## JitPack
+
+Both the client and this SDK are available via [JitPack](https://jitpack.io). Add the repository:
+
+```xml
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
+```
+
+Client (single-module repo — artifact id from its pom):
+
+```xml
+<dependency>
+    <groupId>com.github.hurricache</groupId>
+    <artifactId>hurricache-client</artifactId>
+    <version>main-SNAPSHOT</version> <!-- or a git tag -->
+</dependency>
+```
+
+SDK modules (multi-module repo — module artifact ids are preserved):
+
+```xml
+<dependency>
+    <groupId>com.github.hurricache.hurricache-java-sdk</groupId>
+    <artifactId>hurricache-spring-boot-starter</artifactId>
+    <version>main-SNAPSHOT</version>
+</dependency>
+<dependency>
+    <groupId>com.github.hurricache.hurricache-java-sdk</groupId>
+    <artifactId>quarkus-hurricache</artifactId>
+    <version>main-SNAPSHOT</version>
+</dependency>
+```
+
+The SDK jitpack build compiles the client from `hurricache-java-client` main and rewrites the dependency to JitPack coordinates, so consumers only need the JitPack repository.
+
 ## quarkus-hurricache
 
 Quarkus extension (JVM mode) — same client modes as the Spring starter, plus Dev Services.

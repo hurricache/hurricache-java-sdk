@@ -21,6 +21,10 @@
 
     <properties>
         <java.version>24</java.version>
+        <!-- Локально — SNAPSHOT из ~/.m2; на JitPack переопределяется через jitpack.yml
+             на com.github.hurricache.hurricache-java-client:main-SNAPSHOT (или тег). -->
+        <hurricache.client.groupId>com.hurricache</hurricache.client.groupId>
+        <hurricache.client.version>1.0-SNAPSHOT</hurricache.client.version>
     </properties>
 
     <modules>

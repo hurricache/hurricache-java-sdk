@@ -20,9 +20,9 @@
             <artifactId>quarkus-arc</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.hurricache</groupId>
+            <groupId>${hurricache.client.groupId}</groupId>
             <artifactId>hurricache-client</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>${hurricache.client.version}</version>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
