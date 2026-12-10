@@ -32,4 +32,17 @@
         <module>hurricache-spring-boot-starter</module>
         <module>quarkus-hurricache-parent</module>
     </modules>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <!-- JitPack build workers may run older Maven; 3.1.4 (from
+                         spring-boot-starter-parent) requires Maven >= 3.6.3 -->
+                    <version>2.5.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
