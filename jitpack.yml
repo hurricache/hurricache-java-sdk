@@ -12,11 +12,11 @@ before_install:
   - mvn -B install:install-file
       -DgroupId=com.github.hurricache
       -DartifactId=hurricache-java-client
-      -Dversion=hurricache-java-client-26.48
+      -Dversion=hurricache-java-client-26.48.1
       -Dpackaging=jar
       -Dfile=/tmp/hurricache-java-client/target/hurricache-client-1.0-SNAPSHOT.jar
 install:
   - mvn -B -DskipTests install
       -Dhurricache.client.groupId=com.github.hurricache
       -Dhurricache.client.artifactId=hurricache-java-client
-      -Dhurricache.client.version=hurricache-java-client-26.48
+      -Dhurricache.client.version=hurricache-java-client-26.48.1
