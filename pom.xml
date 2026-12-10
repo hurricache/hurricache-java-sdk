@@ -27,7 +27,12 @@
         <hurricache.client.artifactId>hurricache-client</hurricache.client.artifactId>
         <hurricache.client.version>1.0-SNAPSHOT</hurricache.client.version>
     </properties>
-
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
     <modules>
         <module>hurricache-spring-boot-starter</module>
         <module>quarkus-hurricache-parent</module>
