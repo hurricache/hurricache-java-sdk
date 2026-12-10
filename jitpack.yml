@@ -7,7 +7,7 @@
 before_install:
   - sdk install java 24.0.2-open
   - sdk use java 24.0.2-open
-  - git clone --depth 1 --branch hurricache-java-client-26.48 https://github.com/hurricache/hurricache-java-client.git /tmp/hurricache-java-client
+  - git clone --depth 1 --branch hurricache-java-client-26.48.1 https://github.com/hurricache/hurricache-java-client.git /tmp/hurricache-java-client
   - mvn -B -f /tmp/hurricache-java-client/pom.xml -DskipTests install
   - mvn -B install:install-file
       -DgroupId=com.github.hurricache
