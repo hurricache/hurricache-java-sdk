@@ -11,4 +11,4 @@ install:
   - mvn -B -DskipTests install
       -Dhurricache.client.groupId=com.github.hurricache
       -Dhurricache.client.artifactId=hurricache-java-client
-      -Dhurricache.client.version=hurricache-java-client-26.51.2
+      -Dhurricache.client.version=hurricache-java-client-26.51.3
